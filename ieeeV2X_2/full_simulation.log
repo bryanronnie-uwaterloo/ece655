@@ -3221,3 +3221,201 @@ Running simulation...
 ** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
      Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
      Messages:  created: 16   present: 16   in FES: 3
+** Event #1480082   t=200   Elapsed: 2.13296s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=693912   simsec/sec=93.7667   ev/simsec=7400.41
+     Messages:  created: 1282344   present: 33   in FES: 2
+
+<!> Simulation time limit reached -- at t=200s, event #1480082
+
+Calling finish() at end of Run #178...
+
+Preparing for running configuration General, run #179...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=375, $repetition=0
+Assigned runID=General-179-20251110-12:32:55-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1476076   t=200   Elapsed: 2.15091s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=686257   simsec/sec=92.9839   ev/simsec=7380.38
+     Messages:  created: 1278536   present: 33   in FES: 2
+
+<!> Simulation time limit reached -- at t=200s, event #1476076
+
+Calling finish() at end of Run #179...
+
+Preparing for running configuration General, run #180...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=378, $repetition=0
+Assigned runID=General-180-20251110-12:32:57-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1488302   t=200   Elapsed: 3.00511s (0m 03s)  100% completed  (6% total)
+     Speed:     ev/sec=495258   simsec/sec=66.5534   ev/simsec=7441.51
+     Messages:  created: 1288314   present: 37   in FES: 4
+
+<!> Simulation time limit reached -- at t=200s, event #1488302
+
+Calling finish() at end of Run #180...
+
+Preparing for running configuration General, run #181...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=381, $repetition=0
+Assigned runID=General-181-20251110-12:33:00-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1484445   t=200   Elapsed: 2.1309s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=696631   simsec/sec=93.8574   ev/simsec=7422.23
+     Messages:  created: 1285511   present: 33   in FES: 2
+
+<!> Simulation time limit reached -- at t=200s, event #1484445
+
+Calling finish() at end of Run #181...
+
+Preparing for running configuration General, run #182...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=384, $repetition=0
+Assigned runID=General-182-20251110-12:33:02-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 3e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1479754   t=200   Elapsed: 2.21256s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=668799   simsec/sec=90.3932   ev/simsec=7398.77
+     Messages:  created: 1280871   present: 35   in FES: 3
+
+<!> Simulation time limit reached -- at t=200s, event #1479754
+
+Calling finish() at end of Run #182...
+
+Preparing for running configuration General, run #183...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=387, $repetition=0
+Assigned runID=General-183-20251110-12:33:04-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 5e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1487679   t=200   Elapsed: 2.2146s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=671761   simsec/sec=90.3099   ev/simsec=7438.4
+     Messages:  created: 1288030   present: 34   in FES: 3
+
+<!> Simulation time limit reached -- at t=200s, event #1487679
+
+Calling finish() at end of Run #183...
+
+Preparing for running configuration General, run #184...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=390, $repetition=0
+Assigned runID=General-184-20251110-12:33:07-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1485605   t=200   Elapsed: 2.81363s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=528004   simsec/sec=71.0827   ev/simsec=7428.02
+     Messages:  created: 1286529   present: 34   in FES: 3
+
+<!> Simulation time limit reached -- at t=200s, event #1485605
+
+Calling finish() at end of Run #184...
+
+Preparing for running configuration General, run #185...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=393, $repetition=0
+Assigned runID=General-185-20251110-12:33:09-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 3e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1490771   t=200   Elapsed: 2.91304s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=511759   simsec/sec=68.6569   ev/simsec=7453.85
+     Messages:  created: 1290755   present: 36   in FES: 4
+
+<!> Simulation time limit reached -- at t=200s, event #1490771
+
+Calling finish() at end of Run #185...
+
+Preparing for running configuration General, run #186...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=396, $repetition=0
+Assigned runID=General-186-20251110-12:33:12-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1475776   t=200   Elapsed: 2.09604s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=704081   simsec/sec=95.4183   ev/simsec=7378.88
+     Messages:  created: 1278060   present: 43   in FES: 3
+
+<!> Simulation time limit reached -- at t=200s, event #1475776
+
+Calling finish() at end of Run #186...
+
+Preparing for running configuration General, run #187...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=399, $repetition=0
+Assigned runID=General-187-20251110-12:33:14-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1492487   t=200   Elapsed: 2.60746s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=572393   simsec/sec=76.7032   ev/simsec=7462.44
+     Messages:  created: 1291826   present: 37   in FES: 3
+
+<!> Simulation time limit reached -- at t=200s, event #1492487
+
+Calling finish() at end of Run #187...
+
+Preparing for running configuration General, run #188...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=402, $repetition=0
+Assigned runID=General-188-20251110-12:33:17-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
+** Event #1485557   t=200   Elapsed: 2.55835s (0m 02s)  100% completed  (6% total)
+     Speed:     ev/sec=580671   simsec/sec=78.1755   ev/simsec=7427.78
+     Messages:  created: 1285900   present: 40   in FES: 3
+
+<!> Simulation time limit reached -- at t=200s, event #1485557
+
+Calling finish() at end of Run #188...
+
+Preparing for running configuration General, run #189...
+Scenario: $dataSize=2000, $avgWsm=2000, $numV=1, $CWmin=405, $repetition=0
+Assigned runID=General-189-20251110-12:33:20-129925
+Setting up network "RSU_carInsertion_Scenario"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 4e-06s (0m 00s)  0% completed  (6% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 16   present: 16   in FES: 3
