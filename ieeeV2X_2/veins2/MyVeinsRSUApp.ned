@@ -31,6 +31,10 @@ simple MyVeinsRSUApp extends MyBaseApp
     @class(veins::MyVeinsRSUApp);
     string appName = default("My first Veins RSU App!");
     
+    // User priority configuration for app classification
+    int UP1 = default(5);  // User Priority for App1 (AC_VI - Video)
+    int UP2 = default(3);  // User Priority for App2 (AC_BE - Best Effort)
+    
     // signal informing interested application about channel busy state
         @signal[MyVeinsRSUApp_app_sigPktDelay](type=double);
         @statistic[pktDelay](source=MyVeinsRSUApp_app_sigPktDelay; record=stats, vector?);

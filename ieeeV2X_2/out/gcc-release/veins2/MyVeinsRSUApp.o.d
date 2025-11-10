@@ -78,7 +78,8 @@ out/gcc-release//veins2/MyVeinsRSUApp.o: veins2/MyVeinsRSUApp.cc \
  ../veins-veins-5.3.1/src/veins/base/messages/MacPkt_m.h \
  ../veins-veins-5.3.1/src/veins/modules/messages/AckTimeOutMessage_m.h \
  ../veins-veins-5.3.1/src/veins/modules/messages/Mac80211Ack_m.h \
- ../veins-veins-5.3.1/src/veins/base/modules/BaseMacLayer.h
+ ../veins-veins-5.3.1/src/veins/base/modules/BaseMacLayer.h \
+ veins2/MyVeinsCarApp.h
 veins2/MyVeinsRSUApp.h:
 ../veins-veins-5.3.1/src/veins/veins.h:
 /home/brjayasi/ece655/omnetpp-6.0.2/include/omnetpp.h:
@@ -161,3 +162,4 @@ veins2/MyMac1609_4.h:
 ../veins-veins-5.3.1/src/veins/modules/messages/AckTimeOutMessage_m.h:
 ../veins-veins-5.3.1/src/veins/modules/messages/Mac80211Ack_m.h:
 ../veins-veins-5.3.1/src/veins/base/modules/BaseMacLayer.h:
+veins2/MyVeinsCarApp.h:

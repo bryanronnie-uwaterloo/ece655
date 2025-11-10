@@ -22,8 +22,8 @@
 
 #include "MyVeinsRSUApp.h"
 #include "MyMac1609_4.h"
+#include "MyVeinsCarApp.h"
 #include <cmath>
-//#include "MyVeinsCarApp.h"
 
 using namespace veins;
 
@@ -41,11 +41,27 @@ void MyVeinsRSUApp::initialize(int stage)
         totalPacketsDelay = 0.0;
         total_sent_pkts_byAllCars = 0;
         
+        // Initialize separate statistics for App1 and App2
+        totalGeneratedWSMs_app1 = 0;
+        totalGeneratedWSMs_app2 = 0;
+        totalReceivedWSMs_app1 = 0;
+        totalReceivedWSMs_app2 = 0;
+        totalPacketsDelay_app1 = 0.0;
+        totalPacketsDelay_app2 = 0.0;
+        
+        // Get UP1 and UP2 from RSU module parameters (or use default values from lab)
+        // These are global configuration values for all cars
+        UP1 = par("UP1").intValue();
+        UP2 = par("UP2").intValue();
+        
         // Create second WSA event for dual service broadcasting
         sendWSA2Evt = new cMessage("wsa2", SEND_WSA_EVT + 1);
     }
     else if (stage == 1) {
         getSimulation()->getSystemModule()->subscribe(MyMac1609_4::sigCarPktSent, this);
+        // Subscribe to App1 and App2 generation signals
+        getSimulation()->getSystemModule()->subscribe(MyVeinsCarApp::generatedPktSignal, this);
+        getSimulation()->getSystemModule()->subscribe(MyVeinsCarApp::generatedPkt_app2_Signal, this);
 
         // Lab 2: Start two services with different service IDs
         if(sendWSA && dataOnSch) {
@@ -93,14 +109,23 @@ void MyVeinsRSUApp::sendWSA2()
 void MyVeinsRSUApp::finish()
 {
     MyBaseApp::finish();
-    // statistics recording goes here
-    //recordScalar("totalGeneratedWSMs_fromAllCars", totalGeneratedWSMs_inAllCars);
+    // Overall statistics
     recordScalar("totalGeneratedWSMs_fromAllCars", totalGeneratedWSMs_inAllCars);
     recordScalar("totalReceivedWSMs_fromAllCars", totalReveivedWSMs);
     recordScalar("average_delay", totalReveivedWSMs == 0? (totalGeneratedWSMs_inAllCars > 0 ? SimTime::getMaxTime() :0 ): (totalPacketsDelay*1.0) / totalReveivedWSMs);
     recordScalar("aPDR", totalGeneratedWSMs_inAllCars == 0? 0 : (totalReveivedWSMs*1.0) / totalGeneratedWSMs_inAllCars);
     recordScalar("totalSentPackets_byAllCars", total_sent_pkts_byAllCars);
     recordScalar("mPDR", total_sent_pkts_byAllCars ==0? 0 : (totalReveivedWSMs*1.0) / total_sent_pkts_byAllCars);
+    
+    // Separate statistics for App1 and App2 (Lab 2 Part 1.3)
+    recordScalar("totalGeneratedWSMs_app1", totalGeneratedWSMs_app1);
+    recordScalar("totalGeneratedWSMs_app2", totalGeneratedWSMs_app2);
+    recordScalar("totalReceivedWSMs_app1", totalReceivedWSMs_app1);
+    recordScalar("totalReceivedWSMs_app2", totalReceivedWSMs_app2);
+    recordScalar("average_delay_app1", totalReceivedWSMs_app1 == 0? (totalGeneratedWSMs_app1 > 0 ? SimTime::getMaxTime() : 0) : (totalPacketsDelay_app1*1.0) / totalReceivedWSMs_app1);
+    recordScalar("average_delay_app2", totalReceivedWSMs_app2 == 0? (totalGeneratedWSMs_app2 > 0 ? SimTime::getMaxTime() : 0) : (totalPacketsDelay_app2*1.0) / totalReceivedWSMs_app2);
+    recordScalar("aPDR_app1", totalGeneratedWSMs_app1 == 0? 0 : (totalReceivedWSMs_app1*1.0) / totalGeneratedWSMs_app1);
+    recordScalar("aPDR_app2", totalGeneratedWSMs_app2 == 0? 0 : (totalReceivedWSMs_app2*1.0) / totalGeneratedWSMs_app2);
 }
 
 void MyVeinsRSUApp::onBSM(DemoSafetyMessage* bsm)
@@ -114,22 +139,28 @@ void MyVeinsRSUApp::onBSM(DemoSafetyMessage* bsm)
 
 void MyVeinsRSUApp::onWSM(BaseFrame1609_4* wsm)
 {
-    //if(!dataOnSch && wsm->getRecipientAddress()==LAddress::L2BROADCAST() )
-    //{
-    //    BaseFrame1609_4* new_wsm = new BaseFrame1609_4();
-   //     populateWSM(new_wsm, wsm->getSenderAddress());
-    //    sendDown(new_wsm);
-    //}
-
     simtime_t pktdelay = simTime() - wsm->getCreationTime();
     emit(pktDelaySignal, pktdelay.dbl());
     emit(receivedPktGenTimeSignal, (wsm->getCreationTime()).dbl());
     emit(receivedPktSendTimeSignal, wsm->getSentTime().dbl());
-    totalPacketsDelay= totalPacketsDelay + pktdelay;
+    
+    // Overall statistics
+    totalPacketsDelay = totalPacketsDelay + pktdelay;
     totalReveivedWSMs++;
+    
+    // Separate statistics by User Priority (Lab 2 Part 1.3)
+    // Classify packet by user priority to determine which app sent it
+    int userPriority = wsm->getUserPriority();
+    
+    if (userPriority == UP1) {
+        totalReceivedWSMs_app1++;
+        totalPacketsDelay_app1 = totalPacketsDelay_app1 + pktdelay;
+    } else if (userPriority == UP2) {
+        totalReceivedWSMs_app2++;
+        totalPacketsDelay_app2 = totalPacketsDelay_app2 + pktdelay;
+    }
+    
     MyBaseApp::onWSM(wsm);
-    // Your application has received a data message from another car or RSU
-    // code for handling the message goes here, see TraciDemo11p.cc for examples
 }
 
 void MyVeinsRSUApp::onWSA(DemoServiceAdvertisment* wsa)
@@ -145,7 +176,19 @@ void MyVeinsRSUApp::receiveSignal(cComponent* source, simsignal_t signalID,  boo
     {
         total_sent_pkts_byAllCars++;
     }
-   // else
-        //MyBaseApp::receiveSignal(source,  signalID, obj,  details);
+}
+
+void MyVeinsRSUApp::receiveSignal(cComponent* source, simsignal_t signalID,  double value, cObject* details)
+{
+    if (signalID == MyVeinsCarApp::generatedPktSignal)
+    {
+        // App1 generated a packet
+        totalGeneratedWSMs_app1++;
+    }
+    else if (signalID == MyVeinsCarApp::generatedPkt_app2_Signal)
+    {
+        // App2 generated a packet
+        totalGeneratedWSMs_app2++;
+    }
 }
 

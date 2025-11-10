@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # === CONFIGURATION ===
-sca_folder = "results/results1.3"  # Folder where all .sca files are stored (UP1=5, UP2=3)
+sca_folder = "/home/brjayasi/ece655/ieeeV2X_2/veins2/results"  # Folder where all .sca files are stored (UP1=5, UP2=3)
 
 # Patterns for RSU-level metrics
 pattern_rsu_apdr_app1 = re.compile(r"scalar\s+RSU_carInsertion_Scenario\.rsU\[0\]\.appl\s+aPDR[_-]?App1\s+([\d\.eE+-]+)", re.IGNORECASE)
