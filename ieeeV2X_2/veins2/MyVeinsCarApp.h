@@ -46,6 +46,7 @@ public:
     void finish() override;
     ~MyVeinsCarApp() override;
     const static simsignal_t generatedPktSignal;
+    const static simsignal_t generatedPkt_app2_Signal;
 
 protected:
     void onBSM(DemoSafetyMessage* bsm) override;
@@ -53,16 +54,26 @@ protected:
     void onWSA(DemoServiceAdvertisment* wsa) override;
 
     void prepareAppMessage();
+    void prepareApp2Message();
 
     void handleSelfMsg(cMessage* msg) override;
     void handlePositionUpdate(cObject* obj) override;
-    //bool hasStopped;
-    int currentSubscribedServiceId=-1;
+    
+    // Service subscription
+    int currentSubscribedServiceId = -1;
+    int currentSubscribedServiceId_app2 = -1;
     LAddress::L2Type subscribedServiceSenderMAC;
-    simtime_t wsmInterval ;
+    LAddress::L2Type subscribedServiceSenderMAC_app2;
+    
+    // App1 parameters
+    simtime_t wsmInterval;
     cMessage* sendWSMEvt;
-
-
+    int userPriority1;
+    
+    // App2 parameters
+    simtime_t wsmInterval_app2;
+    cMessage* sendWSMEvt_app2;
+    int userPriority2;
 };
 
 } // namespace veins

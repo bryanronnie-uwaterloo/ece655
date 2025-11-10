@@ -31,10 +31,17 @@ simple MyVeinsCarApp extends MyBaseApp
     parameters:
     @class(veins::MyVeinsCarApp);
     string appName = default("My first Veins App!");
-    // double wsmInterval =default(50ms) @unit(ms);
-    double avg_wsmInterval = default(1467us) @unit(us);
-    volatile double wsmInterval=exponential(avg_wsmInterval) @unit(us);// full is 1467us
+    // Lab 2: Dual application parameters
+    // App1 parameters
+    double avg_wsmInterval = default(2500us) @unit(us);  // 400 msg/sec = 2500us interval
+    volatile double wsmInterval = exponential(avg_wsmInterval) @unit(us);
+    int UP1 = default(0);  // User Priority for App1 (0-7)
     
-        @signal[MyVeinsCarApp_app_sigPktGenTime](type=double);//"veins::MyVeinsApp"
-       // @statistic[pktGenTime](source=MyVeinsApp_app_sigPktGenTime; record= vector);
+    // App2 parameters
+    double avg_wsmInterval_app2 = default(2500us) @unit(us);  // 400 msg/sec = 2500us interval
+    volatile double wsmInterval_app2 = exponential(avg_wsmInterval_app2) @unit(us);
+    int UP2 = default(1);  // User Priority for App2 (0-7)
+    
+    @signal[MyVeinsCarApp_app_sigPktGenTime](type=double);
+    @signal[MyVeinsCarApp_app2_sigPktGenTime](type=double);
 }

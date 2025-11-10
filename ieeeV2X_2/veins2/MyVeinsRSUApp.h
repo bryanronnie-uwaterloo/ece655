@@ -45,6 +45,7 @@ public:
     void initialize(int stage) override;
     void finish() override;
     void receiveSignal(cComponent* source, simsignal_t signalID, bool obj, cObject* details) override;
+    void handleSelfMsg(cMessage* msg) override;
 
 protected:
     void onBSM(DemoSafetyMessage* bsm) override;
@@ -55,12 +56,13 @@ protected:
     simsignal_t receivedPktGenTimeSignal;
     simsignal_t receivedPktSendTimeSignal;
 
-
     uint32_t totalReveivedWSMs;
     simtime_t totalPacketsDelay;
     uint32_t total_sent_pkts_byAllCars;
-
-
+    
+    // For dual WSA broadcasting
+    cMessage* sendWSA2Evt;
+    void sendWSA2();
 };
 
 } // namespace veins

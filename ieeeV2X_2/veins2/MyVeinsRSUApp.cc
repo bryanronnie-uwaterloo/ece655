@@ -37,29 +37,57 @@ void MyVeinsRSUApp::initialize(int stage)
         pktDelaySignal = registerSignal("MyVeinsRSUApp_app_sigPktDelay");
         receivedPktGenTimeSignal = registerSignal("MyVeinsRSUApp_app_sigReceivedPktGenTime");
         receivedPktSendTimeSignal = registerSignal("MyVeinsRSUApp_app_sigReceivedPktSendTime");
-        totalReveivedWSMs =0;
-        totalPacketsDelay=0.0;
+        totalReveivedWSMs = 0;
+        totalPacketsDelay = 0.0;
         total_sent_pkts_byAllCars = 0;
-
-
-        //EV << "Initializing " << par("appName").stringValue() << std::endl;
-
+        
+        // Create second WSA event for dual service broadcasting
+        sendWSA2Evt = new cMessage("wsa2", SEND_WSA_EVT + 1);
     }
     else if (stage == 1) {
-        // Initializing members that require initialized other modules goes here
-
-        //findHost()->subscribe(MyMac1609_4::sigCarPktSent, this);
         getSimulation()->getSystemModule()->subscribe(MyMac1609_4::sigCarPktSent, this);
 
-        if(sendWSA && dataOnSch)
-            startService(Channel::sch1, 1 , "my service");
+        // Lab 2: Start two services with different service IDs
+        if(sendWSA && dataOnSch) {
+            startService(Channel::sch1, 1 , "Service 1");  // Service ID 1 for App1
+            
+            // Schedule second WSA for Service ID 2 (App2)
+            simtime_t wsa2Time = simTime() + uniform(0, wsaInterval);
+            scheduleAt(wsa2Time, sendWSA2Evt);
+        }
     }
-
 }
 
 MyVeinsRSUApp::~MyVeinsRSUApp()
 {
     findHost()->unsubscribe(MyMac1609_4::sigCarPktSent, this);
+    cancelAndDelete(sendWSA2Evt);
+}
+
+void MyVeinsRSUApp::handleSelfMsg(cMessage* msg)
+{
+    if (msg->getKind() == SEND_WSA_EVT + 1) {
+        sendWSA2();
+    }
+    else {
+        MyBaseApp::handleSelfMsg(msg);
+    }
+}
+
+void MyVeinsRSUApp::sendWSA2()
+{
+    // Send WSA for Service 2 (App2)
+    DemoServiceAdvertisment* wsa = new DemoServiceAdvertisment();
+    populateWSM(wsa);
+    wsa->setPsid(2);  // Service ID 2 for App2
+    wsa->setChannelNumber(static_cast<int>(Channel::sch1));
+    wsa->setTargetChannel(static_cast<int>(Channel::sch1));
+    wsa->setServiceDescription("Service 2");
+    sendDown(wsa);
+    
+    // Schedule next WSA2
+    simtime_t nextWSA2 = simTime() + wsaInterval;
+    scheduleAt(nextWSA2, sendWSA2Evt);
 }
 
 void MyVeinsRSUApp::finish()

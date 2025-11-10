@@ -28,6 +28,7 @@ using namespace veins;
 Define_Module(veins::MyVeinsCarApp);
 
 const simsignal_t MyVeinsCarApp::generatedPktSignal = registerSignal("MyVeinsCarApp_app_sigPktGenTime");
+const simsignal_t MyVeinsCarApp::generatedPkt_app2_Signal = registerSignal("MyVeinsCarApp_app2_sigPktGenTime");
 
 void MyVeinsCarApp::initialize(int stage)
 {
@@ -35,24 +36,27 @@ void MyVeinsCarApp::initialize(int stage)
     if (stage == 0) {
         // Initializing members and pointers of your application goes here
         sendWSMEvt = new cMessage("WSM evt", SEND_WSM_EVT);
-        //hasStopped = false;
-       // wsmInterval = SimTime(1000, SIMTIME_US) ;// par("wsmInterval").doubleValue();
-        subscribedServiceSenderMAC = LAddress::L2BROADCAST();//9;
-
-
-        //EV << "MyVeinsCarApp Initializing stage 0" << std::endl;
+        sendWSMEvt_app2 = new cMessage("WSM2 evt", SEND_WSM_EVT + 1);
+        
+        subscribedServiceSenderMAC = LAddress::L2BROADCAST();
+        subscribedServiceSenderMAC_app2 = LAddress::L2BROADCAST();
+        
+        currentSubscribedServiceId = -1;
+        currentSubscribedServiceId_app2 = -1;
     }
     else if (stage == 1) {
-       if (!dataOnSch)
+        // Get User Priorities from parameters
+        userPriority1 = par("UP1").intValue();
+        userPriority2 = par("UP2").intValue();
+        
+        if (!dataOnSch)
         {
-           wsmInterval =  simtime_t(par("wsmInterval").doubleValue(), SIMTIME_US);
-           //EV << "wsmInterval = " << wsmInterval << std::endl;
-            scheduleAt(simTime() + (wsmInterval), sendWSMEvt);
+            wsmInterval = simtime_t(par("wsmInterval").doubleValue(), SIMTIME_US);
+            wsmInterval_app2 = simtime_t(par("wsmInterval_app2").doubleValue(), SIMTIME_US);
+            
+            scheduleAt(simTime() + wsmInterval, sendWSMEvt);
+            scheduleAt(simTime() + wsmInterval_app2, sendWSMEvt_app2);
         }
-
-        // Initializing members that require initialized other modules goes here
-       //traciVehicle->setSpeedMode(0x1f);
-       //traciVehicle->setSpeed(30);
     }
 }
 
@@ -96,37 +100,54 @@ void MyVeinsCarApp::onWSM(BaseFrame1609_4* wsm)
 
 void MyVeinsCarApp::onWSA(DemoServiceAdvertisment* wsa)
 {
-    // Your application has received a service advertisement from another car or RSU
-    // code for handling the message goes here, see TraciDemo11p.cc for examples
-    int temp_currentSubscribedServiceId = currentSubscribedServiceId;
-    if (currentSubscribedServiceId == -1)
-    {
-        //if(dataOnSch)
-        mac->changeServiceChannel(static_cast<Channel>(wsa->getTargetChannel()));
-        currentSubscribedServiceId = wsa->getPsid();
-        //EV << "The service ad is received from "<< wsa->getSenderAddress() <<" with service ID= "<<  wsa->getPsid() << ", service channel is "<< wsa->getTargetChannel() << ", service description is "<< wsa->getServiceDescription()<< std::endl;
+    // Handle service advertisements for dual applications
+    // Service ID 1 -> App1, Service ID 2 -> App2
+    
+    if (wsa->getPsid() == 1) {
+        // Handle App1 service advertisement
+        int temp_currentSubscribedServiceId = currentSubscribedServiceId;
+        if (currentSubscribedServiceId == -1)
+        {
+            mac->changeServiceChannel(static_cast<Channel>(wsa->getTargetChannel()));
+            currentSubscribedServiceId = wsa->getPsid();
+        }
+        else if (currentSubscribedServiceId != wsa->getPsid())
+        {
+            stopService();
+            mac->changeServiceChannel(static_cast<Channel>(wsa->getTargetChannel()));
+            currentSubscribedServiceId = wsa->getPsid();
+        }
+        
+        if (temp_currentSubscribedServiceId != currentSubscribedServiceId)
+        {
+            cancelEvent(sendWSMEvt);
+            subscribedServiceSenderMAC = (check_and_cast<BaseFrame1609_4*>(wsa))->getSenderAddress();
+            wsmInterval = simtime_t(par("wsmInterval").doubleValue(), SIMTIME_US);
+            scheduleAt(simTime() + wsmInterval, sendWSMEvt);
+        }
     }
-    else if (currentSubscribedServiceId != wsa->getPsid())
-    {
-        stopService();
-        //if(dataOnSch)
-        mac->changeServiceChannel(static_cast<Channel>(wsa->getTargetChannel()));
-        currentSubscribedServiceId = wsa->getPsid();
-        //EV << "switching to a new service, A new service ad is received from "<< wsa->getSenderAddress() <<" with service ID= "<<  wsa->getPsid() << ", service channel is "<< wsa->getTargetChannel() << ", service description is "<< wsa->getServiceDescription()<< std::endl;
-
-    }
-    else
-    {
-        //EV << "a new service ad for the same service is received"<< std::endl;
-    }
-    if (temp_currentSubscribedServiceId != currentSubscribedServiceId)
-    {
-        cancelEvent(sendWSMEvt);
-        subscribedServiceSenderMAC = (check_and_cast<BaseFrame1609_4*>(wsa))->getSenderAddress();
-        wsmInterval = simtime_t(par("wsmInterval").doubleValue(), SIMTIME_US);
-        //EV << "wsmInterval = " << wsmInterval << std::endl;
-        scheduleAt(simTime() + wsmInterval, sendWSMEvt);
-
+    else if (wsa->getPsid() == 2) {
+        // Handle App2 service advertisement
+        int temp_currentSubscribedServiceId_app2 = currentSubscribedServiceId_app2;
+        if (currentSubscribedServiceId_app2 == -1)
+        {
+            mac->changeServiceChannel(static_cast<Channel>(wsa->getTargetChannel()));
+            currentSubscribedServiceId_app2 = wsa->getPsid();
+        }
+        else if (currentSubscribedServiceId_app2 != wsa->getPsid())
+        {
+            stopService();
+            mac->changeServiceChannel(static_cast<Channel>(wsa->getTargetChannel()));
+            currentSubscribedServiceId_app2 = wsa->getPsid();
+        }
+        
+        if (temp_currentSubscribedServiceId_app2 != currentSubscribedServiceId_app2)
+        {
+            cancelEvent(sendWSMEvt_app2);
+            subscribedServiceSenderMAC_app2 = (check_and_cast<BaseFrame1609_4*>(wsa))->getSenderAddress();
+            wsmInterval_app2 = simtime_t(par("wsmInterval_app2").doubleValue(), SIMTIME_US);
+            scheduleAt(simTime() + wsmInterval_app2, sendWSMEvt_app2);
+        }
     }
 }
 
@@ -140,35 +161,48 @@ void MyVeinsCarApp::handlePositionUpdate(cObject* obj)
 
 void MyVeinsCarApp::handleSelfMsg(cMessage* msg)
 {
-
     if (msg->getKind() == SEND_WSM_EVT)
         prepareAppMessage();
+    else if (msg->getKind() == SEND_WSM_EVT + 1)
+        prepareApp2Message();
     else
         MyBaseApp::handleSelfMsg(msg);
-
-    // this method is for self messages (mostly timers)
-    // it is important to call the MyBaseApp function for BSM and WSM transmission
 }
 
 void MyVeinsCarApp::prepareAppMessage()
 {
     BaseFrame1609_4* wsm = new BaseFrame1609_4();
     populateWSM(wsm, dataOnSch? LAddress::L2BROADCAST():subscribedServiceSenderMAC);
-    //EV << "emitting the signal " << generatedPktSignal << std::endl;
+    wsm->setUserPriority(userPriority1);  // Set App1 user priority
+    
     emit(generatedPktSignal, (wsm->getCreationTime()).dbl() );
     totalGeneratedWSMs_inAllCars++;
     sendDown(wsm);
 
     simtime_t nextWSM = simTime();
-    //simtime_t wsmInterval = SimTime(50, SIMTIME_MS);
-
     wsmInterval = simtime_t(par("wsmInterval").doubleValue(), SIMTIME_US);
-    //EV << "wsmInterval = " << wsmInterval << std::endl;
     nextWSM = simTime() + wsmInterval;
     scheduleAt(nextWSM, sendWSMEvt);
+}
+
+void MyVeinsCarApp::prepareApp2Message()
+{
+    BaseFrame1609_4* wsm = new BaseFrame1609_4();
+    populateWSM(wsm, dataOnSch? LAddress::L2BROADCAST():subscribedServiceSenderMAC_app2);
+    wsm->setUserPriority(userPriority2);  // Set App2 user priority
+    
+    emit(generatedPkt_app2_Signal, (wsm->getCreationTime()).dbl() );
+    totalGeneratedWSMs_inAllCars++;
+    sendDown(wsm);
+
+    simtime_t nextWSM = simTime();
+    wsmInterval_app2 = simtime_t(par("wsmInterval_app2").doubleValue(), SIMTIME_US);
+    nextWSM = simTime() + wsmInterval_app2;
+    scheduleAt(nextWSM, sendWSMEvt_app2);
 }
 
 MyVeinsCarApp::~MyVeinsCarApp()
 {
     cancelAndDelete(sendWSMEvt);
+    cancelAndDelete(sendWSMEvt_app2);
 }
