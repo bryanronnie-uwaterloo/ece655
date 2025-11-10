@@ -1,0 +1,8 @@
+ls: cannot access '2': No such file or directory
+/home/brjayasi/.local/share/:
+total 19
+drwx------ 5 brjayasi wwwuser 5 Nov 10 10:32 .
+drwx------ 7 brjayasi wwwuser 7 Nov 10 10:32 ..
+drwx------ 2 brjayasi users   4 Nov  3 18:31 applications
+drwx------ 2 brjayasi wwwuser 2 Oct 29 16:18 nano
+drwxr-xr-x 5 brjayasi users   6 Nov 10 10:32 sumo
